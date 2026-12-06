@@ -1,0 +1,4414 @@
+{
+  "results": [
+    {
+      "scenario": "fifo-slow-unsafe",
+      "description": "回执按提交顺序到达；最慢的第 12 个是不可转换的 payment.charge",
+      "strategy": "drain",
+      "k": 12,
+      "composition": {
+        "handoff_reissue": 6,
+        "handoff_resume": 3,
+        "drain_only": 3
+      },
+      "plan": {
+        "strategy": "drain",
+        "total_accepted": 12,
+        "reissue": 0,
+        "resume": 0,
+        "drain_only": 12
+      },
+      "plan_items": [
+        {
+          "client_id": "c-000-fifo-slow-unsafe",
+          "op": "query.get",
+          "old_id": "old-6e0fc35bb110",
+          "idempotency_key": "idem-000",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-001-fifo-slow-unsafe",
+          "op": "order.create",
+          "old_id": "old-14f03d45232f",
+          "idempotency_key": "idem-001",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-002-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "old_id": "old-4882b6977a24",
+          "idempotency_key": "idem-002",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-003-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "old_id": "old-13e298811e33",
+          "idempotency_key": "idem-003",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-004-fifo-slow-unsafe",
+          "op": "query.get",
+          "old_id": "old-f6ca88e6b0a3",
+          "idempotency_key": "idem-004",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-005-fifo-slow-unsafe",
+          "op": "order.create",
+          "old_id": "old-a4de67b06ab8",
+          "idempotency_key": "idem-005",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-006-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "old_id": "old-9aadb7d53f9e",
+          "idempotency_key": "idem-006",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-007-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "old_id": "old-98b8751f6494",
+          "idempotency_key": "idem-007",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-008-fifo-slow-unsafe",
+          "op": "query.get",
+          "old_id": "old-709c6f39dc73",
+          "idempotency_key": "idem-008",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-009-fifo-slow-unsafe",
+          "op": "order.create",
+          "old_id": "old-3a78b052bc1b",
+          "idempotency_key": "idem-009",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-010-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "old_id": "old-2b7c0de4b918",
+          "idempotency_key": "idem-010",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-011-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "old_id": "old-7b9405d3ed80",
+          "idempotency_key": "idem-011",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        }
+      ],
+      "timing": {
+        "cut_to_clients_s": 0.698434,
+        "cut_to_reconcile_end_s": 0.69844
+      },
+      "boundary": {
+        "old_submit_at_cut": 12,
+        "front_at_cut": 12,
+        "new_at_cut": 0
+      },
+      "metrics_switch": {
+        "window_start": 1583786.778235,
+        "window_end": 1583787.47667,
+        "window_seconds": 0.698434,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 8.749159,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.378302
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.370857
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.378302,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 4.378302
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.370857,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 4.370857
+              }
+            }
+          }
+        }
+      },
+      "metrics_window": {
+        "window_start": 1583786.778235,
+        "window_end": 1583787.476675,
+        "window_seconds": 0.69844,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 8.749159,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.378302
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.370857
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.378302,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 4.378302
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.370857,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 4.370857
+              }
+            }
+          }
+        }
+      },
+      "metrics_full": {
+        "window_start": 1583786.756798,
+        "window_end": 1583787.476654,
+        "window_seconds": 0.719855,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 9.233817,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.635139
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.598678
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.635139,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 4.635139
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 4.598678,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 4.598678
+              }
+            }
+          }
+        }
+      },
+      "client_latency": {
+        "mean_s": 0.387669,
+        "max_s": 0.721108
+      },
+      "answers": [
+        {
+          "index": 0,
+          "cid": "c-000-fifo-slow-unsafe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.054228,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-6e0fc35bb110",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.031282
+        },
+        {
+          "index": 1,
+          "cid": "c-001-fifo-slow-unsafe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.116492,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-14f03d45232f",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.093563
+        },
+        {
+          "index": 2,
+          "cid": "c-002-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.179567,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-4882b6977a24",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.156644
+        },
+        {
+          "index": 3,
+          "cid": "c-003-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.240474,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-13e298811e33",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.217557
+        },
+        {
+          "index": 4,
+          "cid": "c-004-fifo-slow-unsafe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.294451,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-f6ca88e6b0a3",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.271545
+        },
+        {
+          "index": 5,
+          "cid": "c-005-fifo-slow-unsafe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.356436,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-a4de67b06ab8",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.333537
+        },
+        {
+          "index": 6,
+          "cid": "c-006-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.419544,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-9aadb7d53f9e",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.396653
+        },
+        {
+          "index": 7,
+          "cid": "c-007-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.480326,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-98b8751f6494",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.457563
+        },
+        {
+          "index": 8,
+          "cid": "c-008-fifo-slow-unsafe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.53455,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-709c6f39dc73",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.511801
+        },
+        {
+          "index": 9,
+          "cid": "c-009-fifo-slow-unsafe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.596405,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-3a78b052bc1b",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.573663
+        },
+        {
+          "index": 10,
+          "cid": "c-010-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.658443,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-2b7c0de4b918",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.635707
+        },
+        {
+          "index": 11,
+          "cid": "c-011-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.721108,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-7b9405d3ed80",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.698378
+        }
+      ],
+      "answer_counts": {
+        "old:OK_OLD_SECOND_CONFIRM": 12
+      },
+      "completion_order_by_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "old_receipt_order": [
+        {
+          "old_id": "old-6e0fc35bb110",
+          "cid": "c-000-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.030436
+        },
+        {
+          "old_id": "old-14f03d45232f",
+          "cid": "c-001-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.092565
+        },
+        {
+          "old_id": "old-4882b6977a24",
+          "cid": "c-002-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.155882
+        },
+        {
+          "old_id": "old-13e298811e33",
+          "cid": "c-003-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.216879
+        },
+        {
+          "old_id": "old-f6ca88e6b0a3",
+          "cid": "c-004-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.270898
+        },
+        {
+          "old_id": "old-a4de67b06ab8",
+          "cid": "c-005-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.332815
+        },
+        {
+          "old_id": "old-9aadb7d53f9e",
+          "cid": "c-006-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.395825
+        },
+        {
+          "old_id": "old-98b8751f6494",
+          "cid": "c-007-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.456913
+        },
+        {
+          "old_id": "old-709c6f39dc73",
+          "cid": "c-008-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.510821
+        },
+        {
+          "old_id": "old-3a78b052bc1b",
+          "cid": "c-009-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.573057
+        },
+        {
+          "old_id": "old-2b7c0de4b918",
+          "cid": "c-010-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.635056
+        },
+        {
+          "old_id": "old-7b9405d3ed80",
+          "cid": "c-011-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.697184
+        }
+      ],
+      "state_counts": {
+        "ANSWERED": 12
+      },
+      "reconcile_counts": {
+        "done": 0,
+        "lost": 0,
+        "pending": 0,
+        "none": 12
+      },
+      "event_kinds": {
+        "c-000-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-001-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-002-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-003-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-004-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-005-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-006-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-007-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-008-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-009-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-010-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-011-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ]
+      }
+    },
+    {
+      "scenario": "fifo-slow-unsafe",
+      "description": "回执按提交顺序到达；最慢的第 12 个是不可转换的 payment.charge",
+      "strategy": "handoff",
+      "k": 12,
+      "composition": {
+        "handoff_reissue": 6,
+        "handoff_resume": 3,
+        "drain_only": 3
+      },
+      "plan": {
+        "strategy": "auto",
+        "total_accepted": 12,
+        "reissue": 6,
+        "resume": 3,
+        "drain_only": 3
+      },
+      "plan_items": [
+        {
+          "client_id": "c-000-fifo-slow-unsafe",
+          "op": "query.get",
+          "old_id": "old-3727b04a1915",
+          "idempotency_key": "idem-000",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-001-fifo-slow-unsafe",
+          "op": "order.create",
+          "old_id": "old-ff38ede98be8",
+          "idempotency_key": "idem-001",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-001'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-004-fifo-slow-unsafe",
+          "op": "query.get",
+          "old_id": "old-8c95022450ed",
+          "idempotency_key": "idem-004",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-005-fifo-slow-unsafe",
+          "op": "order.create",
+          "old_id": "old-5cb7cb190853",
+          "idempotency_key": "idem-005",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-005'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-008-fifo-slow-unsafe",
+          "op": "query.get",
+          "old_id": "old-cf9043ffdba4",
+          "idempotency_key": "idem-008",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-009-fifo-slow-unsafe",
+          "op": "order.create",
+          "old_id": "old-a29e648c014e",
+          "idempotency_key": "idem-009",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-009'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-002-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "old_id": "old-c0f8e458d22d",
+          "idempotency_key": "idem-002",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-c0f8e458d22d）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-006-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "old_id": "old-fc7f9ba3abde",
+          "idempotency_key": "idem-006",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-fc7f9ba3abde）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-010-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "old_id": "old-9eb37378588d",
+          "idempotency_key": "idem-010",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-9eb37378588d）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-003-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "old_id": "old-c49c52ce3078",
+          "idempotency_key": "idem-003",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        },
+        {
+          "client_id": "c-007-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "old_id": "old-ceadcd36b5f3",
+          "idempotency_key": "idem-007",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        },
+        {
+          "client_id": "c-011-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "old_id": "old-ae94991d30ca",
+          "idempotency_key": "idem-011",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        }
+      ],
+      "timing": {
+        "cut_to_clients_s": 0.695869,
+        "cut_to_reconcile_end_s": 0.709111
+      },
+      "boundary": {
+        "old_submit_at_cut": 12,
+        "front_at_cut": 12,
+        "new_at_cut": 0
+      },
+      "metrics_switch": {
+        "window_start": 1583787.592088,
+        "window_end": 1583788.287957,
+        "window_seconds": 0.695869,
+        "opened_total": 76,
+        "closed_total": 76,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 3.67945,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.711808
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.197412
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.098751
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 43,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.266874
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.404605
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.711808,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.711808
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.296163,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.197412
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.098751
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 55,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.671479,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 43,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.266874
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.404605
+              }
+            }
+          }
+        }
+      },
+      "metrics_window": {
+        "window_start": 1583787.592088,
+        "window_end": 1583788.301199,
+        "window_seconds": 0.709111,
+        "opened_total": 76,
+        "closed_total": 76,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 3.695509,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.711808
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.197412
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.098751
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 43,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.282932
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.404605
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.711808,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.711808
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.296163,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.197412
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.098751
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 55,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.687538,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 43,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.282932
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.404605
+              }
+            }
+          }
+        }
+      },
+      "metrics_full": {
+        "window_start": 1583787.570861,
+        "window_end": 1583788.30098,
+        "window_seconds": 0.730119,
+        "opened_total": 76,
+        "closed_total": 76,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 4.179833,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.966249
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.197412
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.098751
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 43,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.282932
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.634488
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.966249,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.966249
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.296163,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.197412
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.098751
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 55,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.917421,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 43,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.282932
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.634488
+              }
+            }
+          }
+        }
+      },
+      "client_latency": {
+        "mean_s": 0.165234,
+        "max_s": 0.718438
+      },
+      "answers": [
+        {
+          "index": 0,
+          "cid": "c-000-fifo-slow-unsafe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.056155,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-3727b04a1915",
+          "new_id": "new-8f39bf19ab76",
+          "done_offset_after_cut_s": 0.033476
+        },
+        {
+          "index": 1,
+          "cid": "c-001-fifo-slow-unsafe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.060854,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-ff38ede98be8",
+          "new_id": "new-98cb70bd9471",
+          "done_offset_after_cut_s": 0.038191
+        },
+        {
+          "index": 2,
+          "cid": "c-002-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.065663,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-c0f8e458d22d",
+          "new_id": "new-177854eb361c",
+          "done_offset_after_cut_s": 0.043007
+        },
+        {
+          "index": 3,
+          "cid": "c-003-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.238483,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-c49c52ce3078",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.215833
+        },
+        {
+          "index": 4,
+          "cid": "c-004-fifo-slow-unsafe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.060844,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-8c95022450ed",
+          "new_id": "new-f299d515e52c",
+          "done_offset_after_cut_s": 0.0382
+        },
+        {
+          "index": 5,
+          "cid": "c-005-fifo-slow-unsafe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.065657,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-5cb7cb190853",
+          "new_id": "new-8633685d5abc",
+          "done_offset_after_cut_s": 0.043019
+        },
+        {
+          "index": 6,
+          "cid": "c-006-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.056153,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-fc7f9ba3abde",
+          "new_id": "new-f0d208891f36",
+          "done_offset_after_cut_s": 0.03352
+        },
+        {
+          "index": 7,
+          "cid": "c-007-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.477953,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-ceadcd36b5f3",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.455326
+        },
+        {
+          "index": 8,
+          "cid": "c-008-fifo-slow-unsafe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.065644,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-cf9043ffdba4",
+          "new_id": "new-10ccfe447156",
+          "done_offset_after_cut_s": 0.043023
+        },
+        {
+          "index": 9,
+          "cid": "c-009-fifo-slow-unsafe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.056144,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-a29e648c014e",
+          "new_id": "new-139bf672a180",
+          "done_offset_after_cut_s": 0.033527
+        },
+        {
+          "index": 10,
+          "cid": "c-010-fifo-slow-unsafe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.06082,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-9eb37378588d",
+          "new_id": "new-b8e1af45fd3a",
+          "done_offset_after_cut_s": 0.03821
+        },
+        {
+          "index": 11,
+          "cid": "c-011-fifo-slow-unsafe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.718438,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-ae94991d30ca",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.695832
+        }
+      ],
+      "answer_counts": {
+        "new-handoff:OK_NEW_HANDOFF": 6,
+        "new-resume:OK_NEW_RESUME": 3,
+        "old:OK_OLD_SECOND_CONFIRM": 3
+      },
+      "completion_order_by_index": [
+        0,
+        6,
+        9,
+        1,
+        4,
+        10,
+        2,
+        5,
+        8,
+        3,
+        7,
+        11
+      ],
+      "old_receipt_order": [
+        {
+          "old_id": "old-c49c52ce3078",
+          "cid": "c-003-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.214919
+        },
+        {
+          "old_id": "old-ceadcd36b5f3",
+          "cid": "c-007-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.454682
+        },
+        {
+          "old_id": "old-ae94991d30ca",
+          "cid": "c-011-fifo-slow-unsafe",
+          "key": null,
+          "offset_after_cut_s": 0.695304
+        }
+      ],
+      "state_counts": {
+        "ANSWERED": 12
+      },
+      "reconcile_counts": {
+        "done": 9,
+        "lost": 0,
+        "pending": 0,
+        "none": 3
+      },
+      "event_kinds": {
+        "c-000-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-001-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-002-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-003-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-004-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-005-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-006-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-007-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-008-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-009-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-010-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-011-fifo-slow-unsafe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ]
+      }
+    },
+    {
+      "scenario": "reverse-slow-safe",
+      "description": "回执逆序到达；最慢的是第 1 个只读 query（可转接）",
+      "strategy": "drain",
+      "k": 12,
+      "composition": {
+        "handoff_reissue": 6,
+        "handoff_resume": 3,
+        "drain_only": 3
+      },
+      "plan": {
+        "strategy": "drain",
+        "total_accepted": 12,
+        "reissue": 0,
+        "resume": 0,
+        "drain_only": 12
+      },
+      "plan_items": [
+        {
+          "client_id": "c-000-reverse-slow-safe",
+          "op": "query.get",
+          "old_id": "old-d313da0d0504",
+          "idempotency_key": "idem-000",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-001-reverse-slow-safe",
+          "op": "order.create",
+          "old_id": "old-3bc07e39a1b4",
+          "idempotency_key": "idem-001",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-002-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "old_id": "old-55927f2020f2",
+          "idempotency_key": "idem-002",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-003-reverse-slow-safe",
+          "op": "payment.charge",
+          "old_id": "old-5881db78e7b1",
+          "idempotency_key": "idem-003",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-004-reverse-slow-safe",
+          "op": "query.get",
+          "old_id": "old-324f0887c30f",
+          "idempotency_key": "idem-004",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-005-reverse-slow-safe",
+          "op": "order.create",
+          "old_id": "old-4c35a1cd1819",
+          "idempotency_key": "idem-005",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-006-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "old_id": "old-5eafdca951a7",
+          "idempotency_key": "idem-006",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-007-reverse-slow-safe",
+          "op": "payment.charge",
+          "old_id": "old-e4fc19a41cdf",
+          "idempotency_key": "idem-007",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-008-reverse-slow-safe",
+          "op": "query.get",
+          "old_id": "old-8e458d73d75a",
+          "idempotency_key": "idem-008",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-009-reverse-slow-safe",
+          "op": "order.create",
+          "old_id": "old-a54d0ae210d2",
+          "idempotency_key": "idem-009",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-010-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "old_id": "old-11ae43726d49",
+          "idempotency_key": "idem-010",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-011-reverse-slow-safe",
+          "op": "payment.charge",
+          "old_id": "old-e3ad2aa5ba73",
+          "idempotency_key": "idem-011",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        }
+      ],
+      "timing": {
+        "cut_to_clients_s": 0.806104,
+        "cut_to_reconcile_end_s": 0.806109
+      },
+      "boundary": {
+        "old_submit_at_cut": 12,
+        "front_at_cut": 12,
+        "new_at_cut": 0
+      },
+      "metrics_switch": {
+        "window_start": 1583788.40147,
+        "window_end": 1583789.207574,
+        "window_seconds": 0.806104,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 10.149121,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.07807
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.071051
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.07807,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 5.07807
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.071051,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 5.071051
+              }
+            }
+          }
+        }
+      },
+      "metrics_window": {
+        "window_start": 1583788.40147,
+        "window_end": 1583789.207579,
+        "window_seconds": 0.806109,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 10.149121,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.07807
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.071051
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.07807,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 5.07807
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.071051,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 5.071051
+              }
+            }
+          }
+        }
+      },
+      "metrics_full": {
+        "window_start": 1583788.385505,
+        "window_end": 1583789.207563,
+        "window_seconds": 0.822058,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 10.509563,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.269329
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.240234
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.269329,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 5.269329
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 5.240234,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 5.240234
+              }
+            }
+          }
+        }
+      },
+      "client_latency": {
+        "mean_s": 0.440428,
+        "max_s": 0.823409
+      },
+      "answers": [
+        {
+          "index": 0,
+          "cid": "c-000-reverse-slow-safe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.823409,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-d313da0d0504",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.806064
+        },
+        {
+          "index": 1,
+          "cid": "c-001-reverse-slow-safe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.754412,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-3bc07e39a1b4",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.737092
+        },
+        {
+          "index": 2,
+          "cid": "c-002-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.685493,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-55927f2020f2",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.668183
+        },
+        {
+          "index": 3,
+          "cid": "c-003-reverse-slow-safe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.618529,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-5881db78e7b1",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.601227
+        },
+        {
+          "index": 4,
+          "cid": "c-004-reverse-slow-safe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.543399,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-324f0887c30f",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.526105
+        },
+        {
+          "index": 5,
+          "cid": "c-005-reverse-slow-safe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.474491,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-4c35a1cd1819",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.457204
+        },
+        {
+          "index": 6,
+          "cid": "c-006-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.407108,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-5eafdca951a7",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.389827
+        },
+        {
+          "index": 7,
+          "cid": "c-007-reverse-slow-safe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.337959,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-e4fc19a41cdf",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.320685
+        },
+        {
+          "index": 8,
+          "cid": "c-008-reverse-slow-safe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.263054,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-8e458d73d75a",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.245788
+        },
+        {
+          "index": 9,
+          "cid": "c-009-reverse-slow-safe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.194036,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-a54d0ae210d2",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.176776
+        },
+        {
+          "index": 10,
+          "cid": "c-010-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.125078,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-11ae43726d49",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.107825
+        },
+        {
+          "index": 11,
+          "cid": "c-011-reverse-slow-safe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.058162,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-e3ad2aa5ba73",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.040914
+        }
+      ],
+      "answer_counts": {
+        "old:OK_OLD_SECOND_CONFIRM": 12
+      },
+      "completion_order_by_index": [
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "old_receipt_order": [
+        {
+          "old_id": "old-e3ad2aa5ba73",
+          "cid": "c-011-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.040047
+        },
+        {
+          "old_id": "old-11ae43726d49",
+          "cid": "c-010-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.107181
+        },
+        {
+          "old_id": "old-a54d0ae210d2",
+          "cid": "c-009-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.176129
+        },
+        {
+          "old_id": "old-8e458d73d75a",
+          "cid": "c-008-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.245059
+        },
+        {
+          "old_id": "old-e4fc19a41cdf",
+          "cid": "c-007-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.320047
+        },
+        {
+          "old_id": "old-5eafdca951a7",
+          "cid": "c-006-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.388899
+        },
+        {
+          "old_id": "old-4c35a1cd1819",
+          "cid": "c-005-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.456143
+        },
+        {
+          "old_id": "old-324f0887c30f",
+          "cid": "c-004-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.525496
+        },
+        {
+          "old_id": "old-5881db78e7b1",
+          "cid": "c-003-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.600385
+        },
+        {
+          "old_id": "old-55927f2020f2",
+          "cid": "c-002-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.667505
+        },
+        {
+          "old_id": "old-3bc07e39a1b4",
+          "cid": "c-001-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.736449
+        },
+        {
+          "old_id": "old-d313da0d0504",
+          "cid": "c-000-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.805379
+        }
+      ],
+      "state_counts": {
+        "ANSWERED": 12
+      },
+      "reconcile_counts": {
+        "done": 0,
+        "lost": 0,
+        "pending": 0,
+        "none": 12
+      },
+      "event_kinds": {
+        "c-000-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-001-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-002-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-003-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-004-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-005-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-006-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-007-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-008-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-009-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-010-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-011-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ]
+      }
+    },
+    {
+      "scenario": "reverse-slow-safe",
+      "description": "回执逆序到达；最慢的是第 1 个只读 query（可转接）",
+      "strategy": "handoff",
+      "k": 12,
+      "composition": {
+        "handoff_reissue": 6,
+        "handoff_resume": 3,
+        "drain_only": 3
+      },
+      "plan": {
+        "strategy": "auto",
+        "total_accepted": 12,
+        "reissue": 6,
+        "resume": 3,
+        "drain_only": 3
+      },
+      "plan_items": [
+        {
+          "client_id": "c-000-reverse-slow-safe",
+          "op": "query.get",
+          "old_id": "old-f501214d4135",
+          "idempotency_key": "idem-000",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-001-reverse-slow-safe",
+          "op": "order.create",
+          "old_id": "old-b305d4230a82",
+          "idempotency_key": "idem-001",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-001'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-004-reverse-slow-safe",
+          "op": "query.get",
+          "old_id": "old-bb9913456e6c",
+          "idempotency_key": "idem-004",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-005-reverse-slow-safe",
+          "op": "order.create",
+          "old_id": "old-b6d209adacd6",
+          "idempotency_key": "idem-005",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-005'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-008-reverse-slow-safe",
+          "op": "query.get",
+          "old_id": "old-97405fb53769",
+          "idempotency_key": "idem-008",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-009-reverse-slow-safe",
+          "op": "order.create",
+          "old_id": "old-e304a81ee36b",
+          "idempotency_key": "idem-009",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-009'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-002-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "old_id": "old-3a02c715e6ea",
+          "idempotency_key": "idem-002",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-3a02c715e6ea）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-006-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "old_id": "old-f63154233c3c",
+          "idempotency_key": "idem-006",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-f63154233c3c）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-010-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "old_id": "old-71b52f526664",
+          "idempotency_key": "idem-010",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-71b52f526664）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-003-reverse-slow-safe",
+          "op": "payment.charge",
+          "old_id": "old-e191df783e30",
+          "idempotency_key": "idem-003",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        },
+        {
+          "client_id": "c-007-reverse-slow-safe",
+          "op": "payment.charge",
+          "old_id": "old-ef6606e8d595",
+          "idempotency_key": "idem-007",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        },
+        {
+          "client_id": "c-011-reverse-slow-safe",
+          "op": "payment.charge",
+          "old_id": "old-b9975cf0a693",
+          "idempotency_key": "idem-011",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        }
+      ],
+      "timing": {
+        "cut_to_clients_s": 0.597446,
+        "cut_to_reconcile_end_s": 0.907745
+      },
+      "boundary": {
+        "old_submit_at_cut": 12,
+        "front_at_cut": 12,
+        "new_at_cut": 0
+      },
+      "metrics_switch": {
+        "window_start": 1583789.321277,
+        "window_end": 1583789.918724,
+        "window_seconds": 0.597446,
+        "opened_total": 87,
+        "closed_total": 87,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 2.863307,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.28281
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.198867
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.099164
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 54,
+            "peak_concurrent": 7,
+            "conn_seconds": 0.309837
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.972628
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.28281,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.28281
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.298032,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.198867
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.099164
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 66,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.282465,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 54,
+                "peak_concurrent": 7,
+                "conn_seconds": 0.309837
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.972628
+              }
+            }
+          }
+        }
+      },
+      "metrics_window": {
+        "window_start": 1583789.321277,
+        "window_end": 1583790.229023,
+        "window_seconds": 0.907745,
+        "opened_total": 87,
+        "closed_total": 87,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 2.90189,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.28281
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.198867
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.099164
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 54,
+            "peak_concurrent": 7,
+            "conn_seconds": 0.34842
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.972628
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.28281,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.28281
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.298032,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.198867
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.099164
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 66,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.321048,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 54,
+                "peak_concurrent": 7,
+                "conn_seconds": 0.34842
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.972628
+              }
+            }
+          }
+        }
+      },
+      "metrics_full": {
+        "window_start": 1583789.300477,
+        "window_end": 1583790.228907,
+        "window_seconds": 0.92843,
+        "opened_total": 87,
+        "closed_total": 87,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 3.378394,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.532104
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.198867
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.099164
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 54,
+            "peak_concurrent": 7,
+            "conn_seconds": 0.34842
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.199839
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.532104,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.532104
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.298032,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.198867
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.099164
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 66,
+            "peak_concurrent": 12,
+            "conn_seconds": 1.548259,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 54,
+                "peak_concurrent": 7,
+                "conn_seconds": 0.34842
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 1.199839
+              }
+            }
+          }
+        }
+      },
+      "client_latency": {
+        "mean_s": 0.129123,
+        "max_s": 0.619696
+      },
+      "answers": [
+        {
+          "index": 0,
+          "cid": "c-000-reverse-slow-safe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.053655,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-f501214d4135",
+          "new_id": "new-07395ff8be34",
+          "done_offset_after_cut_s": 0.031332
+        },
+        {
+          "index": 1,
+          "cid": "c-001-reverse-slow-safe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.059369,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-b305d4230a82",
+          "new_id": "new-92465e9a2449",
+          "done_offset_after_cut_s": 0.037063
+        },
+        {
+          "index": 2,
+          "cid": "c-002-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.064068,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-3a02c715e6ea",
+          "new_id": "new-9d5f55e87d2c",
+          "done_offset_after_cut_s": 0.041771
+        },
+        {
+          "index": 3,
+          "cid": "c-003-reverse-slow-safe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.619696,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-e191df783e30",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.597406
+        },
+        {
+          "index": 4,
+          "cid": "c-004-reverse-slow-safe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.059356,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-bb9913456e6c",
+          "new_id": "new-072e837bba1c",
+          "done_offset_after_cut_s": 0.037072
+        },
+        {
+          "index": 5,
+          "cid": "c-005-reverse-slow-safe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.064057,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-b6d209adacd6",
+          "new_id": "new-5550c0fcd029",
+          "done_offset_after_cut_s": 0.04178
+        },
+        {
+          "index": 6,
+          "cid": "c-006-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.053612,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-f63154233c3c",
+          "new_id": "new-10a8e16f627b",
+          "done_offset_after_cut_s": 0.03134
+        },
+        {
+          "index": 7,
+          "cid": "c-007-reverse-slow-safe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.339348,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-ef6606e8d595",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.317082
+        },
+        {
+          "index": 8,
+          "cid": "c-008-reverse-slow-safe",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.064045,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-97405fb53769",
+          "new_id": "new-1638865e7ad0",
+          "done_offset_after_cut_s": 0.041785
+        },
+        {
+          "index": 9,
+          "cid": "c-009-reverse-slow-safe",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.053598,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-e304a81ee36b",
+          "new_id": "new-b1185b42d67b",
+          "done_offset_after_cut_s": 0.031343
+        },
+        {
+          "index": 10,
+          "cid": "c-010-reverse-slow-safe",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.059325,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-71b52f526664",
+          "new_id": "new-88653f2f5352",
+          "done_offset_after_cut_s": 0.037075
+        },
+        {
+          "index": 11,
+          "cid": "c-011-reverse-slow-safe",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.059352,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-b9975cf0a693",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.037108
+        }
+      ],
+      "answer_counts": {
+        "new-handoff:OK_NEW_HANDOFF": 6,
+        "new-resume:OK_NEW_RESUME": 3,
+        "old:OK_OLD_SECOND_CONFIRM": 3
+      },
+      "completion_order_by_index": [
+        0,
+        6,
+        9,
+        1,
+        4,
+        10,
+        11,
+        2,
+        5,
+        8,
+        7,
+        3
+      ],
+      "old_receipt_order": [
+        {
+          "old_id": "old-b9975cf0a693",
+          "cid": "c-011-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.035885
+        },
+        {
+          "old_id": "old-ef6606e8d595",
+          "cid": "c-007-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.316443
+        },
+        {
+          "old_id": "old-e191df783e30",
+          "cid": "c-003-reverse-slow-safe",
+          "key": null,
+          "offset_after_cut_s": 0.59677
+        }
+      ],
+      "state_counts": {
+        "ANSWERED": 12
+      },
+      "reconcile_counts": {
+        "done": 9,
+        "lost": 0,
+        "pending": 0,
+        "none": 3
+      },
+      "event_kinds": {
+        "c-000-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-001-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-002-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-003-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-004-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-005-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-006-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-007-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-008-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-009-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-010-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-011-reverse-slow-safe": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ]
+      }
+    },
+    {
+      "scenario": "burst-early",
+      "description": "旧回执在切流后很快集中到达（等待策略成本下限）",
+      "strategy": "drain",
+      "k": 12,
+      "composition": {
+        "handoff_reissue": 6,
+        "handoff_resume": 3,
+        "drain_only": 3
+      },
+      "plan": {
+        "strategy": "drain",
+        "total_accepted": 12,
+        "reissue": 0,
+        "resume": 0,
+        "drain_only": 12
+      },
+      "plan_items": [
+        {
+          "client_id": "c-000-burst-early",
+          "op": "query.get",
+          "old_id": "old-72392ec3f49a",
+          "idempotency_key": "idem-000",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-001-burst-early",
+          "op": "order.create",
+          "old_id": "old-c39190aea6f2",
+          "idempotency_key": "idem-001",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-002-burst-early",
+          "op": "fulfillment.start",
+          "old_id": "old-616ccdc4aec4",
+          "idempotency_key": "idem-002",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-003-burst-early",
+          "op": "payment.charge",
+          "old_id": "old-e8889ec6d2a2",
+          "idempotency_key": "idem-003",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-004-burst-early",
+          "op": "query.get",
+          "old_id": "old-fd1f9e2ecacb",
+          "idempotency_key": "idem-004",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-005-burst-early",
+          "op": "order.create",
+          "old_id": "old-b2b0c964f64c",
+          "idempotency_key": "idem-005",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-006-burst-early",
+          "op": "fulfillment.start",
+          "old_id": "old-3078127974a5",
+          "idempotency_key": "idem-006",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-007-burst-early",
+          "op": "payment.charge",
+          "old_id": "old-56727d147019",
+          "idempotency_key": "idem-007",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-008-burst-early",
+          "op": "query.get",
+          "old_id": "old-b5c9325bfb6a",
+          "idempotency_key": "idem-008",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-009-burst-early",
+          "op": "order.create",
+          "old_id": "old-f825a360cb21",
+          "idempotency_key": "idem-009",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-010-burst-early",
+          "op": "fulfillment.start",
+          "old_id": "old-5430189bc789",
+          "idempotency_key": "idem-010",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        },
+        {
+          "client_id": "c-011-burst-early",
+          "op": "payment.charge",
+          "old_id": "old-4e15c880f878",
+          "idempotency_key": "idem-011",
+          "kind": "drain_only",
+          "reasons": [
+            "策略=drain：切换期间不主动转接，等待旧协议第二次确认"
+          ]
+        }
+      ],
+      "timing": {
+        "cut_to_clients_s": 0.060833,
+        "cut_to_reconcile_end_s": 0.060836
+      },
+      "boundary": {
+        "old_submit_at_cut": 12,
+        "front_at_cut": 12,
+        "new_at_cut": 0
+      },
+      "metrics_switch": {
+        "window_start": 1583790.325549,
+        "window_end": 1583790.386382,
+        "window_seconds": 0.060833,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 1.143979,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.574411
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.569568
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.574411,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.574411
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.569568,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.569568
+              }
+            }
+          }
+        }
+      },
+      "metrics_window": {
+        "window_start": 1583790.325549,
+        "window_end": 1583790.386385,
+        "window_seconds": 0.060836,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 1.143979,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.574411
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.569568
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.574411,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.574411
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.569568,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.569568
+              }
+            }
+          }
+        }
+      },
+      "metrics_full": {
+        "window_start": 1583790.310453,
+        "window_end": 1583790.386372,
+        "window_seconds": 0.07592,
+        "opened_total": 24,
+        "closed_total": 24,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 1.487654,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.755283
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.732371
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.755283,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.755283
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.732371,
+            "tags": {
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.732371
+              }
+            }
+          }
+        }
+      },
+      "client_latency": {
+        "mean_s": 0.064364,
+        "max_s": 0.07728
+      },
+      "answers": [
+        {
+          "index": 0,
+          "cid": "c-000-burst-early",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.052155,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-72392ec3f49a",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.035578
+        },
+        {
+          "index": 1,
+          "cid": "c-001-burst-early",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.063376,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-c39190aea6f2",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.046822
+        },
+        {
+          "index": 2,
+          "cid": "c-002-burst-early",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.075587,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-616ccdc4aec4",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.059042
+        },
+        {
+          "index": 3,
+          "cid": "c-003-burst-early",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.05708,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-e8889ec6d2a2",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.040544
+        },
+        {
+          "index": 4,
+          "cid": "c-004-burst-early",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.060681,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-fd1f9e2ecacb",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.044156
+        },
+        {
+          "index": 5,
+          "cid": "c-005-burst-early",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.074014,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-b2b0c964f64c",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.057496
+        },
+        {
+          "index": 6,
+          "cid": "c-006-burst-early",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.055428,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-3078127974a5",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.038917
+        },
+        {
+          "index": 7,
+          "cid": "c-007-burst-early",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.066671,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-56727d147019",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.050167
+        },
+        {
+          "index": 8,
+          "cid": "c-008-burst-early",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.071407,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-b5c9325bfb6a",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.05491
+        },
+        {
+          "index": 9,
+          "cid": "c-009-burst-early",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.05377,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-f825a360cb21",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.03728
+        },
+        {
+          "index": 10,
+          "cid": "c-010-burst-early",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.064919,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-5430189bc789",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.048436
+        },
+        {
+          "index": 11,
+          "cid": "c-011-burst-early",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.07728,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-4e15c880f878",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.060803
+        }
+      ],
+      "answer_counts": {
+        "old:OK_OLD_SECOND_CONFIRM": 12
+      },
+      "completion_order_by_index": [
+        0,
+        9,
+        6,
+        3,
+        4,
+        1,
+        10,
+        7,
+        8,
+        5,
+        2,
+        11
+      ],
+      "old_receipt_order": [
+        {
+          "old_id": "old-72392ec3f49a",
+          "cid": "c-000-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.034315
+        },
+        {
+          "old_id": "old-f825a360cb21",
+          "cid": "c-009-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.036871
+        },
+        {
+          "old_id": "old-3078127974a5",
+          "cid": "c-006-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.038535
+        },
+        {
+          "old_id": "old-e8889ec6d2a2",
+          "cid": "c-003-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.040142
+        },
+        {
+          "old_id": "old-fd1f9e2ecacb",
+          "cid": "c-004-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.043695
+        },
+        {
+          "old_id": "old-c39190aea6f2",
+          "cid": "c-001-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.046401
+        },
+        {
+          "old_id": "old-5430189bc789",
+          "cid": "c-010-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.048066
+        },
+        {
+          "old_id": "old-56727d147019",
+          "cid": "c-007-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.049664
+        },
+        {
+          "old_id": "old-b5c9325bfb6a",
+          "cid": "c-008-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.054435
+        },
+        {
+          "old_id": "old-b2b0c964f64c",
+          "cid": "c-005-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.057108
+        },
+        {
+          "old_id": "old-616ccdc4aec4",
+          "cid": "c-002-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.058678
+        },
+        {
+          "old_id": "old-4e15c880f878",
+          "cid": "c-011-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.060282
+        }
+      ],
+      "state_counts": {
+        "ANSWERED": 12
+      },
+      "reconcile_counts": {
+        "done": 0,
+        "lost": 0,
+        "pending": 0,
+        "none": 12
+      },
+      "event_kinds": {
+        "c-000-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-001-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-002-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-003-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-004-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-005-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-006-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-007-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-008-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-009-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-010-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-011-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ]
+      }
+    },
+    {
+      "scenario": "burst-early",
+      "description": "旧回执在切流后很快集中到达（等待策略成本下限）",
+      "strategy": "handoff",
+      "k": 12,
+      "composition": {
+        "handoff_reissue": 6,
+        "handoff_resume": 3,
+        "drain_only": 3
+      },
+      "plan": {
+        "strategy": "auto",
+        "total_accepted": 12,
+        "reissue": 6,
+        "resume": 3,
+        "drain_only": 3
+      },
+      "plan_items": [
+        {
+          "client_id": "c-000-burst-early",
+          "op": "query.get",
+          "old_id": "old-4f7ac3d3f3dc",
+          "idempotency_key": "idem-000",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-001-burst-early",
+          "op": "order.create",
+          "old_id": "old-936f625772aa",
+          "idempotency_key": "idem-001",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-001'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-004-burst-early",
+          "op": "query.get",
+          "old_id": "old-b4819793e8c5",
+          "idempotency_key": "idem-004",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-005-burst-early",
+          "op": "order.create",
+          "old_id": "old-973fe569e169",
+          "idempotency_key": "idem-005",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-005'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-008-burst-early",
+          "op": "query.get",
+          "old_id": "old-997ea1a8d60c",
+          "idempotency_key": "idem-008",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 query.get（按主键只读查询）副作用类别=none",
+            "只读操作：向新后端重发不产生重复副作用"
+          ]
+        },
+        {
+          "client_id": "c-009-burst-early",
+          "op": "order.create",
+          "old_id": "old-0588162f8361",
+          "idempotency_key": "idem-009",
+          "kind": "handoff_reissue",
+          "reasons": [
+            "操作 order.create（创建订单（客户端幂等键，两代共享去重））副作用类别=idempotent",
+            "携带稳定幂等键 'idem-009'，且两代共享去重命名空间：新后端重复调用不会产生二次效果"
+          ]
+        },
+        {
+          "client_id": "c-002-burst-early",
+          "op": "fulfillment.start",
+          "old_id": "old-d2bf1bdd5fad",
+          "idempotency_key": "idem-002",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-d2bf1bdd5fad）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-006-burst-early",
+          "op": "fulfillment.start",
+          "old_id": "old-91487fc87878",
+          "idempotency_key": "idem-006",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-91487fc87878）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-010-burst-early",
+          "op": "fulfillment.start",
+          "old_id": "old-4b46d30ac1d8",
+          "idempotency_key": "idem-010",
+          "kind": "handoff_resume",
+          "reasons": [
+            "操作 fulfillment.start（启动履约（新后端支持 old_id 续接令牌））副作用类别=idempotent",
+            "新后端支持基于旧 ACCEPT（old-4b46d30ac1d8）的续接，使用 resume 令牌而非盲目重发"
+          ]
+        },
+        {
+          "client_id": "c-003-burst-early",
+          "op": "payment.charge",
+          "old_id": "old-4d97887fadab",
+          "idempotency_key": "idem-003",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        },
+        {
+          "client_id": "c-007-burst-early",
+          "op": "payment.charge",
+          "old_id": "old-1ef8116865b5",
+          "idempotency_key": "idem-007",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        },
+        {
+          "client_id": "c-011-burst-early",
+          "op": "payment.charge",
+          "old_id": "old-752672d3c363",
+          "idempotency_key": "idem-011",
+          "kind": "drain_only",
+          "reasons": [
+            "操作 payment.charge（扣款（无跨代幂等/续接保证，重复执行风险））副作用类别=non_idempotent",
+            "非幂等变更且无跨代续接/去重保证：旧请求已被接受，主动转接可能造成重复执行；保留在旧链路等待终态"
+          ]
+        }
+      ],
+      "timing": {
+        "cut_to_clients_s": 0.060178,
+        "cut_to_reconcile_end_s": 0.066502
+      },
+      "boundary": {
+        "old_submit_at_cut": 12,
+        "front_at_cut": 12,
+        "new_at_cut": 0
+      },
+      "metrics_switch": {
+        "window_start": 1583790.481844,
+        "window_end": 1583790.542022,
+        "window_seconds": 0.060178,
+        "opened_total": 42,
+        "closed_total": 42,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 0.955321,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.462904
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.193396
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.096674
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 9,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.039593
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.162755
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.462904,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.462904
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.29007,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.193396
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.096674
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 21,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.202347,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 9,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.039593
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.162755
+              }
+            }
+          }
+        }
+      },
+      "metrics_window": {
+        "window_start": 1583790.481844,
+        "window_end": 1583790.548346,
+        "window_seconds": 0.066502,
+        "opened_total": 42,
+        "closed_total": 42,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 0.978368,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.462904
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.193396
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.096674
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 9,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.06264
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.162755
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.462904,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.462904
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.29007,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.193396
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.096674
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 21,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.225394,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 9,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.06264
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.162755
+              }
+            }
+          }
+        }
+      },
+      "metrics_full": {
+        "window_start": 1583790.465516,
+        "window_end": 1583790.548244,
+        "window_seconds": 0.082728,
+        "opened_total": 42,
+        "closed_total": 42,
+        "peak_concurrent_total": 24,
+        "conn_seconds_total": 1.348071,
+        "tags": {
+          "client": {
+            "tag": "client",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.658533
+          },
+          "new-handoff": {
+            "tag": "new-handoff",
+            "opened": 6,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.193396
+          },
+          "new-resume": {
+            "tag": "new-resume",
+            "opened": 3,
+            "peak_concurrent": 3,
+            "conn_seconds": 0.096674
+          },
+          "old-reconcile": {
+            "tag": "old-reconcile",
+            "opened": 9,
+            "peak_concurrent": 6,
+            "conn_seconds": 0.06264
+          },
+          "old-submit": {
+            "tag": "old-submit",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.336828
+          }
+        },
+        "legs": {
+          "front": {
+            "leg": "front",
+            "opened": 12,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.658533,
+            "tags": {
+              "client": {
+                "tag": "client",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.658533
+              }
+            }
+          },
+          "new": {
+            "leg": "new",
+            "opened": 9,
+            "peak_concurrent": 9,
+            "conn_seconds": 0.29007,
+            "tags": {
+              "new-handoff": {
+                "tag": "new-handoff",
+                "opened": 6,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.193396
+              },
+              "new-resume": {
+                "tag": "new-resume",
+                "opened": 3,
+                "peak_concurrent": 3,
+                "conn_seconds": 0.096674
+              }
+            }
+          },
+          "old": {
+            "leg": "old",
+            "opened": 21,
+            "peak_concurrent": 12,
+            "conn_seconds": 0.399468,
+            "tags": {
+              "old-reconcile": {
+                "tag": "old-reconcile",
+                "opened": 9,
+                "peak_concurrent": 6,
+                "conn_seconds": 0.06264
+              },
+              "old-submit": {
+                "tag": "old-submit",
+                "opened": 12,
+                "peak_concurrent": 12,
+                "conn_seconds": 0.336828
+              }
+            }
+          }
+        }
+      },
+      "client_latency": {
+        "mean_s": 0.05605,
+        "max_s": 0.077634
+      },
+      "answers": [
+        {
+          "index": 0,
+          "cid": "c-000-burst-early",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.047198,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-4f7ac3d3f3dc",
+          "new_id": "new-48e84772bd68",
+          "done_offset_after_cut_s": 0.029627
+        },
+        {
+          "index": 1,
+          "cid": "c-001-burst-early",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.052475,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-936f625772aa",
+          "new_id": "new-dece676796ba",
+          "done_offset_after_cut_s": 0.034922
+        },
+        {
+          "index": 2,
+          "cid": "c-002-burst-early",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.056941,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-d2bf1bdd5fad",
+          "new_id": "new-e726a3a3ec69",
+          "done_offset_after_cut_s": 0.039395
+        },
+        {
+          "index": 3,
+          "cid": "c-003-burst-early",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.057142,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-4d97887fadab",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.039603
+        },
+        {
+          "index": 4,
+          "cid": "c-004-burst-early",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.052463,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-b4819793e8c5",
+          "new_id": "new-9caf9915f96d",
+          "done_offset_after_cut_s": 0.03493
+        },
+        {
+          "index": 5,
+          "cid": "c-005-burst-early",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.056929,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-973fe569e169",
+          "new_id": "new-608534e4e812",
+          "done_offset_after_cut_s": 0.039402
+        },
+        {
+          "index": 6,
+          "cid": "c-006-burst-early",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.047156,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-91487fc87878",
+          "new_id": "new-2d158edb5fb5",
+          "done_offset_after_cut_s": 0.029636
+        },
+        {
+          "index": 7,
+          "cid": "c-007-burst-early",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.068161,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-1ef8116865b5",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.050646
+        },
+        {
+          "index": 8,
+          "cid": "c-008-burst-early",
+          "op": "query.get",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.056914,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-997ea1a8d60c",
+          "new_id": "new-e180f2c12129",
+          "done_offset_after_cut_s": 0.039405
+        },
+        {
+          "index": 9,
+          "cid": "c-009-burst-early",
+          "op": "order.create",
+          "expect_kind": "handoff_reissue",
+          "ok": true,
+          "latency_s": 0.047143,
+          "outcome": "ok",
+          "code": "OK_NEW_HANDOFF",
+          "via": "new-handoff",
+          "old_id": "old-0588162f8361",
+          "new_id": "new-be62f5da23e1",
+          "done_offset_after_cut_s": 0.02964
+        },
+        {
+          "index": 10,
+          "cid": "c-010-burst-early",
+          "op": "fulfillment.start",
+          "expect_kind": "handoff_resume",
+          "ok": true,
+          "latency_s": 0.052438,
+          "outcome": "ok",
+          "code": "OK_NEW_RESUME",
+          "via": "new-resume",
+          "old_id": "old-4b46d30ac1d8",
+          "new_id": "new-a33f9391aa6e",
+          "done_offset_after_cut_s": 0.03494
+        },
+        {
+          "index": 11,
+          "cid": "c-011-burst-early",
+          "op": "payment.charge",
+          "expect_kind": "drain_only",
+          "ok": true,
+          "latency_s": 0.077634,
+          "outcome": "ok",
+          "code": "OK_OLD_SECOND_CONFIRM",
+          "via": "old",
+          "old_id": "old-752672d3c363",
+          "new_id": null,
+          "done_offset_after_cut_s": 0.060141
+        }
+      ],
+      "answer_counts": {
+        "new-handoff:OK_NEW_HANDOFF": 6,
+        "new-resume:OK_NEW_RESUME": 3,
+        "old:OK_OLD_SECOND_CONFIRM": 3
+      },
+      "completion_order_by_index": [
+        0,
+        6,
+        9,
+        1,
+        4,
+        10,
+        2,
+        5,
+        8,
+        3,
+        7,
+        11
+      ],
+      "old_receipt_order": [
+        {
+          "old_id": "old-4d97887fadab",
+          "cid": "c-003-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.039041
+        },
+        {
+          "old_id": "old-1ef8116865b5",
+          "cid": "c-007-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.04935
+        },
+        {
+          "old_id": "old-752672d3c363",
+          "cid": "c-011-burst-early",
+          "key": null,
+          "offset_after_cut_s": 0.059268
+        }
+      ],
+      "state_counts": {
+        "ANSWERED": 12
+      },
+      "reconcile_counts": {
+        "done": 9,
+        "lost": 0,
+        "pending": 0,
+        "none": 3
+      },
+      "event_kinds": {
+        "c-000-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-001-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-002-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-003-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-004-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-005-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-006-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-007-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ],
+        "c-008-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-009-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-010-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "HANDOFF_DETACH_OLD",
+          "NEW_FINAL",
+          "ANSWERED",
+          "OLD_LATE_TERMINAL"
+        ],
+        "c-011-burst-early": [
+          "RECEIVED",
+          "OLD_ACCEPT",
+          "CUTOVER",
+          "HANDOFF_DECISION",
+          "OLD_TERMINAL",
+          "ANSWERED"
+        ]
+      }
+    }
+  ]
+}

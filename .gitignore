@@ -5,6 +5,7 @@
 node_modules/
 .venv/
 __pycache__/
+.runtime/
 .claude/
 .cc-workbench/
 .next/

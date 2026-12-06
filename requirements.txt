@@ -1,0 +1,6 @@
+# genbridge — zero third-party dependencies; Python 3.11+ standard library only.
+#
+# Tests run with the stdlib unittest runner:
+#   python3 -m unittest discover -s tests -t . -v
+#
+# If you prefer pytest it is also compatible (tests are unittest.TestCase).
